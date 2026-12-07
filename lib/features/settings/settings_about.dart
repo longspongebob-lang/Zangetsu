@@ -14,10 +14,7 @@ class AboutSettingsScreen extends StatefulWidget {
 }
 
 class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
-  static const String _websiteUrl = 'https://zangetsu.online';
-  static const String _telegramUrl = 'https://t.me/+9mQlsdvDlo83Mjk1';
-  static const String _discordUrl = kDiscordInviteUrl;
-  static const String _githubUrl = 'https://github.com/Spyou/Zangetsu';
+  static const String _githubUrl = 'https://github.com/longspongebob-lang/Zangetsu';
 
   final UpdateService _updateService = UpdateService();
   bool _betaUpdates = false;
@@ -55,7 +52,7 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.only(top: 24, bottom: 30),
         children: [
-          const _ProfileCard(),
+          const SizedBox(height: 8),
           const SizedBox(height: 24),
           // Contributors — above Social, opens the full list.
           SettingsCard(
@@ -74,24 +71,6 @@ class _AboutSettingsScreenState extends State<AboutSettingsScreen> {
           SettingsSectionLabel(context.l10n.social, muted: true),
           SettingsCard(
             children: [
-              SettingsTile(
-                icon: Icons.language_rounded,
-                title: context.l10n.website,
-                subtitle: 'zangetsu.online',
-                onTap: () => _open(_websiteUrl),
-              ),
-              SettingsTile(
-                icon: Icons.send_rounded,
-                title: context.l10n.telegram,
-                subtitle: context.l10n.communityChat,
-                onTap: () => _open(_telegramUrl),
-              ),
-              SettingsTile(
-                icon: Icons.discord,
-                title: context.l10n.discord,
-                subtitle: context.l10n.joinTheServer,
-                onTap: () => _open(_discordUrl),
-              ),
               SettingsTile(
                 icon: Icons.code_rounded,
                 title: context.l10n.github,
