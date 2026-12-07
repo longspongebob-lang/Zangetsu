@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Single-color monochrome layer for Android 13+ themed icons -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,28 L38,28 L80,80 L69,80 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,80 L38,80 L80,28 L69,28 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M66,44 L84,54 L66,64 Z" />
+</vector>

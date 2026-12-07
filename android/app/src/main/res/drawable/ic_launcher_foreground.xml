@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Interlocking geometric X inside 66% adaptive safe zone (26..82) -->
+    <!-- Back slash (\) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,28 L38,28 L80,80 L69,80 Z" />
+    <!-- Subtle interlock gap on forward slash (/) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M48,54 L54,47 L60,54 L54,61 Z" />
+    <!-- Forward slash (/) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,80 L38,80 L80,28 L69,28 Z" />
+    <!-- Crimson play-triangle tucked into the right notch of the X -->
+    <path
+        android:fillColor="#FFE50914"
+        android:pathData="M66,44 L84,54 L66,64 Z" />
+</vector>
