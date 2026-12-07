@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/cache/app_image_cache.dart';
 import '../../core/models/media_item.dart';
 import '../adapters/nuvio_catalog_adapter.dart';
+import '../animations/nuvio_motion.dart';
 import '../theme/nuvio_tokens.dart';
 
 /// Focusable TV/mobile poster card with `memCacheWidth: 360` and
@@ -52,10 +53,8 @@ class _NuvioPosterCardState extends State<NuvioPosterCard> {
         onFocusChange: _handleFocus,
         child: GestureDetector(
           onTap: widget.onTap,
-          child: AnimatedScale(
-            scale: _focused ? 1.04 : 1.0,
-            duration: const Duration(milliseconds: 140),
-            curve: Curves.easeOutCubic,
+          child: NuvioFocusScale(
+            focused: _focused,
             child: SizedBox(
               width: widget.width,
               child: Column(
@@ -67,7 +66,15 @@ class _NuvioPosterCardState extends State<NuvioPosterCard> {
                     decoration: BoxDecoration(
                       color: tokens.cardSurface,
                       borderRadius: BorderRadius.circular(12),
-                      border: tokens.focusBorder(focused: _focused),
+                      border: _focused
+                          ? Border.all(
+                              color: tokens.accent,
+                              width: tokens.focusRingWidth,
+                            )
+                          : Border.all(
+                              color: Colors.transparent,
+                              width: tokens.focusRingWidth,
+                            ),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: cover != null && cover.isNotEmpty

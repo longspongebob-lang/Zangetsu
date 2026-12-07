@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../adapters/nuvio_mode_adapter.dart';
+import '../animations/nuvio_motion.dart';
 import '../theme/nuvio_tokens.dart';
 
 /// Centered floating pill switcher (`Anime | Movies | Series`) for the
@@ -91,6 +92,8 @@ class _NuvioUpperBarState extends State<NuvioUpperBar> {
             child: ValueListenableBuilder<NuvioMediaFilter>(
               valueListenable: widget.modeAdapter.filterNotifier,
               builder: (context, activeFilter, _) {
+                const pillWidth = 86.0;
+                const pillHeight = 34.0;
                 return Container(
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
@@ -98,20 +101,50 @@ class _NuvioUpperBarState extends State<NuvioUpperBar> {
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(color: tokens.pillBorder),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (int i = 0; i < NuvioMediaFilter.values.length; i++)
-                        _ModePill(
-                          label: NuvioMediaFilter.values[i].label,
-                          selected: activeFilter == NuvioMediaFilter.values[i],
-                          focusNode: _pillNodes[i],
-                          tokens: tokens,
-                          onTap: () => widget.modeAdapter
-                              .selectFilter(NuvioMediaFilter.values[i]),
-                          onKeyEvent: (_, event) => _handlePillKey(i, event),
+                  child: SizedBox(
+                    width: pillWidth * NuvioMediaFilter.values.length,
+                    height: pillHeight,
+                    child: Stack(
+                      children: [
+                        AnimatedPositioned(
+                          duration: NuvioMotion.pillSlideDuration,
+                          curve: NuvioMotion.easeOutCubic,
+                          left: activeFilter.index * pillWidth,
+                          top: 0,
+                          bottom: 0,
+                          width: pillWidth,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: tokens.accent,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                          ),
                         ),
-                    ],
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (int i = 0;
+                                i < NuvioMediaFilter.values.length;
+                                i++)
+                              SizedBox(
+                                width: pillWidth,
+                                height: pillHeight,
+                                child: _ModePill(
+                                  label: NuvioMediaFilter.values[i].label,
+                                  selected: activeFilter ==
+                                      NuvioMediaFilter.values[i],
+                                  focusNode: _pillNodes[i],
+                                  tokens: tokens,
+                                  onTap: () => widget.modeAdapter
+                                      .selectFilter(NuvioMediaFilter.values[i]),
+                                  onKeyEvent: (_, event) =>
+                                      _handlePillKey(i, event),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -159,12 +192,13 @@ class _ModePillState extends State<_ModePill> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
-            color: widget.selected
-                ? tokens.accent
-                : (_focused ? tokens.elevatedSurface : Colors.transparent),
+            color: _focused && !widget.selected
+                ? tokens.elevatedSurface.withValues(alpha: 0.65)
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
             border: tokens.focusBorder(focused: _focused),
           ),
+          alignment: Alignment.center,
           child: Text(
             widget.label,
             style: TextStyle(
