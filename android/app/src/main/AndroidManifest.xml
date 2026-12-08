@@ -67,9 +67,6 @@
         android:dataExtractionRules="@xml/companion_extraction_rules"
         android:enableOnBackInvokedCallback="false"
         android:supportsRtl="true">
-        <meta-data
-            android:name="io.flutter.embedding.android.EnableImpeller"
-            android:value="false" />
         <service
             android:name="com.ryanheise.audioservice.AudioService"
             android:exported="false"

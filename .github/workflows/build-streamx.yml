@@ -35,6 +35,17 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Configure persistent StreamX signing keystore
+        if: ${{ secrets.STREAMX_KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "${{ secrets.STREAMX_KEYSTORE_BASE64 }}" | base64 -d > android/app/streamx-release.jks
+          cat > android/key.properties <<EOF
+          storePassword=${{ secrets.STREAMX_KEYSTORE_PASS }}
+          keyPassword=${{ secrets.STREAMX_KEY_PASS }}
+          keyAlias=${{ secrets.STREAMX_KEY_ALIAS }}
+          storeFile=streamx-release.jks
+          EOF
+
       - name: Ensure Pillow and generate branding assets
         run: |
           python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow
