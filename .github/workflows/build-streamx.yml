@@ -36,15 +36,21 @@ jobs:
           cache: true
 
       - name: Configure persistent StreamX signing keystore
-        if: ${{ secrets.STREAMX_KEYSTORE_BASE64 != '' }}
+        env:
+          KS_B64: ${{ secrets.STREAMX_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.STREAMX_KEYSTORE_PASS }}
+          KS_ALIAS: ${{ secrets.STREAMX_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.STREAMX_KEY_PASS }}
         run: |
-          echo "${{ secrets.STREAMX_KEYSTORE_BASE64 }}" | base64 -d > android/app/streamx-release.jks
-          cat > android/key.properties <<EOF
-          storePassword=${{ secrets.STREAMX_KEYSTORE_PASS }}
-          keyPassword=${{ secrets.STREAMX_KEY_PASS }}
-          keyAlias=${{ secrets.STREAMX_KEY_ALIAS }}
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > android/app/streamx-release.jks
+            cat > android/key.properties <<EOF
+          storePassword=$KS_PASS
+          keyPassword=$KEY_PASS
+          keyAlias=$KS_ALIAS
           storeFile=streamx-release.jks
           EOF
+          fi
 
       - name: Ensure Pillow and generate branding assets
         run: |
