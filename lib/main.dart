@@ -61,6 +61,7 @@ import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_font_prefs.dart';
 import 'core/theme/theme_controller.dart';
+import 'nuvio_ui/theme/nuvio_tokens.dart';
 import 'core/tv/tv_keyboard_bridge.dart';
 import 'core/tv/tv_route_pop_guard.dart';
 import 'core/tv/tv_viewport.dart';
@@ -213,6 +214,20 @@ Future<void> main() async {
         CrashReports.record(error, stack, fatal: true);
         return true;
       };
+      ErrorWidget.builder = (details) => Material(
+        color: const Color(0xFF000000),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: SingleChildScrollView(
+              child: Text(
+                'StreamX Startup/Render Error:\n${details.exceptionAsString()}',
+                style: const TextStyle(color: Color(0xFFFF6B6B), fontSize: 13),
+              ),
+            ),
+          ),
+        ),
+      );
       // Install public roots before Firebase, Supabase, images, or providers
       // create HTTPS clients. A broken asset falls back to platform validation.
       if (Platform.isAndroid) {
@@ -1067,10 +1082,18 @@ class _WatchAppState extends State<WatchApp> with WidgetsBindingObserver {
   }
 
   Widget _buildMaterialApp({required bool shellFeatures}) {
+    final baseTheme = buildAppTheme();
+    final appTheme = baseTheme.copyWith(
+      extensions: [
+        ...baseTheme.extensions.values,
+        NuvioTokens.fromAccent(ThemeController.accent),
+      ],
+    );
     return LiquidGlassWidgets.wrap(
       child: MaterialApp(
         title: kAppName,
-        theme: buildAppTheme(),
+        theme: appTheme,
+        darkTheme: appTheme,
         debugShowCheckedModeBanner: false,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

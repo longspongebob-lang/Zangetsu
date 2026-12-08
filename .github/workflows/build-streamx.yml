@@ -46,23 +46,23 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Build Phone arm64-v8a APK
-        run: |
-          flutter build apk --release --target-platform android-arm64
-          mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/StreamX-phone-arm64.apk
-
-      - name: Build Android TV APK
+      - name: Build Phone Universal & Android TV APKs
         run: |
           flutter build apk --release
           mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/StreamX-phone-universal.apk
           cp build/app/outputs/flutter-apk/app-release.apk dist/StreamX-tv.apk
+
+      - name: Verify APK native libraries
+        run: |
+          unzip -l dist/StreamX-phone-universal.apk | grep -E "libflutter\.so|libapp\.so|libmpv\.so"
+          unzip -l dist/StreamX-tv.apk | grep -E "libflutter\.so|libapp\.so|libmpv\.so"
 
       - name: Upload StreamX APKs
         uses: actions/upload-artifact@v4
         with:
           name: streamx-apks
           path: |
-            dist/StreamX-phone-arm64.apk
+            dist/StreamX-phone-universal.apk
             dist/StreamX-tv.apk
           retention-days: 14
